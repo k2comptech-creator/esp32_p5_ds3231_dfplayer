@@ -73,6 +73,39 @@ Gunakan kapasitor bypass 100 nF dekat IC.
 
 Untuk panel 64×32, alamat A dan B digunakan untuk pemindaian baris 1/16. C dan D tidak digunakan untuk pemilihan baris pada konfigurasi ini.
 
+Untuk penambahan IC 74HCT245 kedua, **konfigurasi GPIO ESP32 tetap sama**. Yang berubah adalah jalur fisiknya: sekarang seluruh 13 sinyal HUB75 melewati dua IC 74HCT245 sebelum menuju panel P5.
+
+Pembagiannya:
+
+- **IC 1:** R1, G1, B1, R2, G2, B2, A, B.
+- **IC 2:** C, D, CLK, LAT, OE.
+
+
+(Kode versi 2 IC selesai diperbarui)
+
+**ESP32_Jadwal_Shalat_P5_64x32_2x74HCT245.ino**
+
+Arduino IDE · 2 IC 74HCT245
+
+[Unduh kode terbaru]\(sandbox:/mnt/data/ESP32_Jadwal_Shalat_P5_64x32_2x74HCT245.ino)
+
+### Mapping GPIO terbaru
+
+| Sinyal HUB75 | GPIO ESP32 | IC   |
+| ------------ | ---------- | ---- |
+| R1, G1, B1   | 13, 14, 27 | IC 1 |
+| R2, G2, B2   | 26, 25, 23 | IC 1 |
+| A, B         | 5, 2       | IC 1 |
+| C, D         | 4, 19      | IC 2 |
+| CLK          | 18         | IC 2 |
+| LAT          | 15         | IC 2 |
+| OE           | 12         | IC 2 |
+
+
+**Penting:** Program tidak memerlukan perubahan algoritma driver HUB75 karena library tetap mengirimkan sinyal melalui GPIO yang sama. Perubahan utamanya adalah jalur fisik semua sinyal HUB75 sekarang melewati dua IC.
+
+Sebelum menyalakan perangkat, perhatikan GPIO 2, 5, 12, dan 15 yang merupakan pin konfigurasi boot ESP32. Pastikan rangkaian tidak memaksakan level logika yang mengganggu proses boot.
+
 ### **C. RTC DS3231**
 
 | DS3231 | ESP32  |
