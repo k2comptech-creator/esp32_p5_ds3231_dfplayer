@@ -32,6 +32,10 @@ Tampilan panel akan bergantian setiap 5 detik antara jam digital, jadwal tiga wa
 
 [linhkienhdshop.com](https://linhkienhdshop.com/blogs/lap-trinh-esp32-iot/lap-trinh-esp32-arduino-led-matrix-p5?utm_source=chatgpt.com)
 
+https://app.cirkitdesigner.com/project/9d88e67e-792b-49e2-8d9a-626b8b686cb5
+<img width="819" height="426" alt="image" src="https://github.com/user-attachments/assets/5c041e54-b01b-478f-8b5d-207e206358f6" />
+
+
 ### **A. Koneksi ESP32 ke 74HCT245**
 
 | ESP32  | 74HCT245 | HUB75         |
@@ -255,4 +259,131 @@ Ada beberapa fitur yang belum dimasukkan ke versi awal ini dan bisa menjadi peng
 
 **File utama:** Unduh ESP32 Jadwal Salat P5 64×32⁠
 
-Catatan: file sudah dibuat, tetapi belum diuji kompilasi maupun pengujian fisik dengan perangkat ESP32 dan panel P5. Mulailah dengan pengujian masing-masing modul sebelum menghubungkan seluruh rangkaian.
+Kelima fitur sudah saya tambahkan ke program ESP32 sebelumnya. Program tetap menggunakan GPIO yang sudah disepakati, panel P5 64×32, RTC DS3231, DFPlayer Mini, relay, dan buzzer.
+
+**ESP32 Jadwal Salat P5 – Versi Pengembangan**
+
+Arduino IDE • 637 baris kode
+
+Diperbarui
+
+Unduh kode lengkap ESP32 (.ino)⁠
+
+## **1. Fitur yang ditambahkan**
+
+| No. | Fitur                | Cara kerja                                      |
+| --- | -------------------- | ----------------------------------------------- |
+| 1   | Hitung mundur iqamah | Dimulai setelah timer audio adzan selesai       |
+| 2   | Mode Jumat           | Label Zuhur diganti menjadi Jumat               |
+| 3   | Tanggal Hijriah      | Ditampilkan bergantian dengan tanggal Masehi    |
+| 4   | Volume audio         | Diatur melalui browser, skala 0–30              |
+| 5   | Durasi audio         | Pengaturan durasi relay melalui browser         |
+| 6   | Kalibrasi jadwal     | Koreksi setiap waktu salat -30 sampai +30 menit |
+
+## **2. Pengaturan iqamah**
+
+Durasi awal sudah disediakan dan dapat diubah melalui browser.
+
+| Waktu salat | Iqamah awal |
+| ----------- | ----------- |
+| Subuh       | 10 menit    |
+| Zuhur/Jumat | 10 menit    |
+| Asar        | 10 menit    |
+| Magrib      | 10 menit    |
+| Isya        | 10 menit    |
+
+Contoh alur:
+
+**WAKTU SALAT TIBA**
+
+Buzzer berbunyi
+
+**DFPLAYER MEMUTAR ADZAN**
+
+Relay mengaktifkan jalur amplifier
+
+**AUDIO SELESAI MENURUT TIMER**
+
+Relay kembali OFF
+
+**HITUNG MUNDUR IQAMAH**
+
+# **10:00**
+
+Contoh waktu tunggu
+
+**IQAMAH SELESAI**
+
+Hitung mundur berhenti
+
+Catatan: versi ini menggunakan timer durasi audio yang diatur pengguna, bukan deteksi otomatis status selesai DFPlayer melalui pin BUSY. Karena itu, atur durasi sesuai panjang rekaman adzan.
+
+## **3. Mode Jumat**
+
+Pada hari Jumat, apabila Mode Jumat diaktifkan:
+
+- Tampilan jadwal Zuhur berubah menjadi **JUMAT**.
+- Halaman panel menampilkan informasi SALAT JUMAT.
+- Jadwal waktu Zuhur tetap menjadi acuan waktu pemicu alarm dan audio.
+
+Mode ini dapat diaktifkan atau dinonaktifkan melalui web browser.
+
+## **4. Tanggal Hijriah**
+
+Panel P5 sekarang memiliki empat halaman tampilan yang bergantian setiap 5 detik.
+
+# **10:25**
+
+**SUB 04:xx**
+
+13/12/2026
+
+# **JADWAL SALAT**
+
+SUB • ZHR • ASR
+
+# **JADWAL SALAT**
+
+MGR • ISY
+
+# **TGL HIJRIAH**
+
+Tanggal / Bulan / Tahun
+
+Tanggal Masehi
+
+Ilustrasi susunan tampilan, bukan hasil pembacaan perangkat.
+
+Perhitungan Hijriah menggunakan kalender tabular secara offline. Tanggalnya bisa berbeda satu hari dari penetapan resmi Kemenag.
+
+## **5. Kalibrasi jadwal salat**
+
+Pengaturan tersedia untuk masing-masing waktu:
+
+| Waktu  | Koreksi awal |
+| ------ | ------------ |
+| Subuh  | 0 menit      |
+| Zuhur  | 0 menit      |
+| Asar   | 0 menit      |
+| Magrib | 0 menit      |
+| Isya   | 0 menit      |
+
+- Nilai `+2` berarti waktu ditambah 2 menit.
+- Nilai `-2` berarti waktu dikurangi 2 menit.
+- Nilai `0` berarti menggunakan hasil perhitungan dasar.
+
+Pengaturan tersimpan di memori ESP32 dan tetap tersedia setelah perangkat dimatikan.
+
+## **6. Catatan pengujian**
+
+Sebelum digunakan secara permanen, perhatikan tiga hal:
+
+1. Cocokkan hasil jadwal dengan jadwal resmi Kemenag setempat.
+2. Atur durasi audio agar relay tidak memutus jalur amplifier sebelum rekaman selesai.
+3. Uji penghitungan iqamah dengan waktu simulasi terlebih dahulu.
+
+**Status pengerjaan:** kode sudah diperbarui dan pemeriksaan struktur dasar sudah dilakukan, tetapi belum dikompilasi dengan Arduino IDE maupun diuji pada perangkat fisik.
+
+File yang digunakan adalah:
+
+Unduh ESP32 Jadwal Salat P5 64×32 versi terbaru⁠
