@@ -382,8 +382,41 @@ Sebelum digunakan secara permanen, perhatikan tiga hal:
 2. Atur durasi audio agar relay tidak memutus jalur amplifier sebelum rekaman selesai.
 3. Uji penghitungan iqamah dengan waktu simulasi terlebih dahulu.
 
-**Status pengerjaan:** kode sudah diperbarui dan pemeriksaan struktur dasar sudah dilakukan, tetapi belum dikompilasi dengan Arduino IDE maupun diuji pada perangkat fisik.
+Fitur password berhasil ditambahkan
 
-File yang digunakan adalah:
+Program **ESP32_Jadwal_Shalat_P5_64x32.ino** sudah diperbarui dengan fitur autentikasi browser.
 
-Unduh ESP32 Jadwal Salat P5 64×32 versi terbaru⁠
+**Unduh program terbaru**
+
+ESP32_Jadwal_Shalat_P5_64x32.ino⁠
+
+File Arduino IDE (.ino)
+
+### **Pengaturan login**
+
+| Keterangan       | Password   |
+| ---------------- | ---------- |
+| Username         | `admin`    |
+| Password awal    | `12345678` |
+| Password darurat | `88888888` |
+
+### **Fitur yang ditambahkan**
+
+1. Saat membuka `192.168.4.1`, browser meminta username dan password.
+2. Setelah berhasil login, halaman pengaturan dapat dibuka.
+3. Tersedia kolom **Password Baru** dan tombol **Simpan Password Baru**.
+4. Password baru harus 8–32 karakter.
+5. Password tersimpan di memori permanen ESP32 (Preferences), sehingga tidak hilang ketika listrik dimatikan.
+6. Password darurat `88888888` tetap dapat digunakan jika password utama terlupa.
+
+### **Cara menggunakan**
+
+1. Hubungkan HP atau laptop ke Wi-Fi `JADWAL-SHALAT-ESP32`.
+2. Buka browser dan akses `192.168.4.1`.
+3. Masukkan username `admin` dan password awal `12345678`.
+4. Cari bagian **Keamanan Halaman Web**.
+5. Masukkan password baru, kemudian klik **Simpan Password Baru**.
+
+**Catatan keamanan:** Password darurat bersifat tetap dan tidak dapat diubah dari halaman web. Simpan informasi ini dengan aman. Autentikasi menggunakan HTTP Basic pada jaringan lokal ESP32, sehingga sebaiknya jangan membuka akses ke jaringan yang tidak tepercaya.
+
+Kode sudah diperbarui, tetapi belum dikompilasi melalui Arduino IDE atau diuji langsung pada perangkat ESP32.
